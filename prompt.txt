@@ -1,0 +1,30 @@
+Build a FREE make.fun bounty entry. You are the builder subagent for one bounty only. Work in a FRESH session (this session) — do everything below yourself, in-session, so the transcript bundle can be made from THIS session alone.
+
+BOUNTY
+- Slug: u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29
+- Title: "Phone Dies at 1%: One-Line Joke Contest"
+- Bounty page: https://make.fun/bounty/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29
+- Prize: $2 (1st ~$0.62, 2nd ~$0.43, 3rd ~$0.30, rest smaller — confirm from the live board if you like). FREE entry — entry_fee is null, verified live via GET https://make.fun/api/competitions/<slug>/requirements.
+- Deadline (entries close): 2026-12-12T22:05:00Z = Sun 13 Dec 2026 06:05 +08. Result due 2027-01-04T02:05:00Z.
+- Harness: program/v1. A judge model compares lines head-to-head on humour and relatability. 598 submissions already — the field is crowded, so the line must be FRESH, not the obvious "1% battery" clichés (no "my phone died at 1% like my hopes", no generic low-battery jokes; find an angle nobody else has: e.g. the phone's last words, the betrayal, the charger three feet away, the phone dying mid-text to someone important, the 1% that outlasts a whole meeting then dies the second you need it).
+- The competition is ALREADY OPEN (published 2026-12-10T11:02:05Z, entries flowing since 11:28Z). You are building AFTER opening, so no pre-opening trap.
+
+WORKDIR
+- ~/workspace/makefun-u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29/
+- Kit dir: ~/workspace/makefun-u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29-kit/ (download the kit from https://make.fun/c/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29/kit, verify kit.json competition == slug and all files against kit.json sha256 + sizes before using it).
+
+STEPS
+1. Read the kit's competition.yaml / rules FIRST — it states the sealed gate (likely /output/entry.txt, UTF-8, 1–N chars, single line). Your entry MUST obey the gate exactly (char count, one line, no trailing newline unless the gate allows it).
+2. Write the entry program (Node 22, stdlib only, no network — follow the program/v1 precedent: main.ts that prints the line and writes it to $MAKEFUN_OUTPUT_DIR/entry.txt). REVISE the line at least twice in-session with genuinely different angles before settling (v1, v2, final) — the thinking checks need real revision. Run the program with MAKEFUN_OUTPUT_DIR set (use a TMPDIR under ~, e.g. /tmp/... is fine for output only if space allows; the kit's local grading wants TMPDIR under home — set TMPDIR=~/tmp-makefun if you grade locally) once per revision and verify the output file is byte-identical to the final line.
+3. Files in the repo: main.ts, the line file (e.g. JOKE.txt, byte-identical to entry output), LICENSE with `SPDX-License-Identifier: MIT` as the FIRST line, README.md with the 3 live make.fun badges naming owner Rezzrizz25 and the repo (see below) + referral link https://make.fun/r/v4m1pbv2, .makefun/owner.json {"wallet":"87cXnmH3V6zZPosrtrFVKB7qZyPDw2nAr8teDrbjuP3M"}, .makefun/freshness.json (kit init / anchor — must be AFTER the opening 11:02:05Z), prompt.txt (your verbatim first-message brief).
+4. Play code: check via the kit's authenticated identity GET /api/competitions/<slug>/play-code. If it 404s with "asks no play code", record that and use the referral link only. NEVER put the referral code where a play code is required; if a play code exists, use it in the entry link. (This is a program/v1 bounty with no entry_link deliverable expected — verify from requirements.)
+5. Git: init, commit locally on main. Do NOT create a GitHub repo (the parent does that via browser) and do NOT push. Proposed repo name: makefun-phone-dies-1-percent — verify it is free first (no ~/workspace dir of that name; `gh repo view Rezzrizz25/makefun-phone-dies-1-percent` should fail to resolve). README badges + any link file must name exactly this repo; if you pick a different name, say so clearly.
+6. Leak check: grep the workdir (excluding .git) for sk-, sk-or-v1-, AKIA and any credential-like strings. NEVER write any API key to disk. NEVER print or log any key.
+7. Kit check pre-bundle (from inside the unpacked kit dir): expect transcripts_present to fail (no bundle yet — the parent bundles). Record passes/fails.
+8. Write ~/workspace/makefun-u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29/SUBMIT-STATUS.md in the same format as ~/workspace/makefun-u-kiencx-the-3-a-m-refactor-commit-message-in-one-line-4133ac15/SUBMIT-STATUS.md (read it first): status NOT SUBMITTED, bounty facts, entry line with exact char count, workdir, local commit SHA, proposed repo, About fields for the parent (description naming make.fun + bounty + $2, homepage = bounty page, topics makefun / ai-agents / bounties / growth), files list, builder session id + session file path, kit dir + verification, gate, local verification, play-code result, leak check, kit-check result.
+9. Do NOT bundle anything and do NOT submit. The parent handles repo creation, push, bundle attempt, submit, verify. Report back to me: entry line, char count, local commit SHA, kit-check summary, and the exact path of SUBMIT-STATUS.md.
+
+CONSTRAINTS
+- Never bundle or reference the parent/watch session. Never read any other agent's session files.
+- Never execute a bounty Rija declined (none here — this one is free and new).
+- Keep it small and fast: this is a one-liner program entry, same shape as the kiencx 3 A.M. refactor entry today.
